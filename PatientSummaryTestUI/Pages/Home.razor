@@ -1,0 +1,48 @@
+﻿@page "/"
+@using PatientSummaryTestUI.Models
+@inject HttpClient Http
+
+<PageTitle>Patients</PageTitle>
+
+<h1>All Patients</h1>
+
+@if (patients is not null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>NHS Number</th>
+                <th>Name</th>
+                <th>Date of Birth</th>
+                <th>GP Practice</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var patient in patients)
+            {
+                <tr>
+                    <td>@patient.Id</td>
+                    <td>@patient.NHSNumber</td>
+                    <td>@patient.Name</td>
+                    <td>@patient.DateOfBirth.ToShortDateString()</td>
+                    <td>@patient.GPPractice</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p><em>No Patients found!</em></p>
+}
+
+@code {
+
+    private List<PatientModel>? patients;
+
+    protected override async Task OnInitializedAsync()
+    {
+        patients = await Http.GetFromJsonAsync<List<PatientModel>>("https://localhost:7182/patients");
+    }
+}
