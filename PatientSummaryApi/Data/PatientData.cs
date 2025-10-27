@@ -6,7 +6,7 @@ namespace PatientSummaryApi.Data;
 
 public class PatientData
 {
-    public List<PatientModel> Patients { get; private set; }
+    public List<PatientModel> Patients { get; set; }
     public PatientData()
     {
         var options = new JsonSerializerOptions
